@@ -26,7 +26,14 @@
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   $$(".reveal").forEach((el) => io.observe(el));
 
+  /* ---------- The hero follows her clock: the same phone screen as the sky ---------- */
+  const sky = document.documentElement.dataset.sky;
+  const today = $("[data-today]"); if (sky !== "2") today.src = `/img/app/today-${sky}.jpg`;
+  const far = $("[data-parallax]");
+  const onSky = () => { if (!reduce && scrollY < innerHeight * 1.5) far.style.transform = `translateY(${Math.round(scrollY * 0.22)}px)`; };
+
   /* ---------- Falling petals ---------- */
+  const petal = new Image(); petal.src = "/img/petal.png";
   $$("canvas.petals").forEach((canvas) => {
     if (reduce) return;
     const ctx = canvas.getContext("2d");
@@ -41,9 +48,9 @@
     };
     const make = (anywhere) => ({
       x: Math.random() * w, y: anywhere ? Math.random() * h : -20,
-      s: 6 + Math.random() * 8, vy: 0.25 + Math.random() * 0.5, vx: -0.2 + Math.random() * 0.5,
+      s: 8 + Math.random() * 9, vy: 0.25 + Math.random() * 0.5, vx: -0.2 + Math.random() * 0.5,
       r: Math.random() * Math.PI, vr: -0.01 + Math.random() * 0.02, sway: Math.random() * 6.28,
-      c: ["#F7B6CC", "#F4A3C0", "#FBD0DE", "#EE8DB0"][Math.floor(Math.random() * 4)], a: 0.5 + Math.random() * 0.4,
+      a: 0.7 + Math.random() * 0.3,
     });
     const draw = () => {
       if (!visible) return;
@@ -51,8 +58,8 @@
       for (const p of petals) {
         p.sway += 0.012; p.y += p.vy; p.x += p.vx + Math.sin(p.sway) * 0.35; p.r += p.vr;
         if (p.y > h + 20) Object.assign(p, make(false));
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = p.a;
+        if (petal.complete) ctx.drawImage(petal, -p.s, -p.s, p.s * 2, p.s * 2);
         ctx.restore();
       }
       requestAnimationFrame(draw);
@@ -100,7 +107,7 @@
 
   const grow = $(".grow");
   const canvas = $(".tree-canvas");
-  const tctx = canvas.getContext("2d");
+  const tctx = canvas.getContext("2d", { willReadFrequently: true });
   const frames = [];
   let shown = -1;
   const src = (i) => `/img/grow/frame-${String(i).padStart(3, "0")}.jpg`;
@@ -114,11 +121,26 @@
     for (let i = 1; i < FRAMES; i++) load(i).then(() => { if (i === targetFrame) paint(i, true); });
   }, { rootMargin: "1200px 0px" }).observe(grow);
 
+  // The pictures have a white page behind the tree: take it away, so the sky shows through.
+  const clear = () => {
+    const picture = tctx.getImageData(0, 0, 800, 800), d = picture.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const low = Math.min(d[i], d[i + 1], d[i + 2]);
+      if (low < 226) continue;
+      const a = Math.max(0, (251 - low) / 25);
+      if (a <= 0) { d[i + 3] = 0; continue; }
+      if (a >= 1) continue;
+      for (let c = 0; c < 3; c++) d[i + c] = Math.max(0, (d[i + c] - (1 - a) * 255) / a);
+      d[i + 3] = a * 255;
+    }
+    tctx.putImageData(picture, 0, 0);
+  };
+
   let targetFrame = 0;
   const paint = (i, force) => {
     let k = i; while (k > 0 && !frames[k]) k--;   // nearest loaded frame below
     if (!frames[k] || (k === shown && !force)) return;
-    tctx.clearRect(0, 0, 800, 800); tctx.drawImage(frames[k], 0, 0, 800, 800); shown = k;
+    tctx.clearRect(0, 0, 800, 800); tctx.drawImage(frames[k], 0, 0, 800, 800); clear(); shown = k;
   };
   const dayEl = $("[data-day]"), stageEl = $("[data-stage]"), bubble = $("[data-bubble]");
   const growDots = $$(".grow .dots i"), growSteps = $$(".grow .step");
@@ -148,7 +170,7 @@
   };
 
   const insideSteps = $$(".inside .step"), screens = $$(".inside .screen"), insideDots = $$(".inside .dots i");
-  const card = $("[data-card]");
+  const inside = $(".inside");
   let insideActive = -1, growActive = -1;
   const onSteps = () => {
     const gi = activeIndex(growSteps);
@@ -156,6 +178,7 @@
       growActive = gi;
       growSteps.forEach((s, i) => s.classList.toggle("active", i === gi));
       growDots.forEach((d, i) => d.classList.toggle("on", i === gi));
+      grow.dataset.step = gi;
     }
     const ii = activeIndex(insideSteps);
     if (ii !== insideActive) {
@@ -163,8 +186,7 @@
       insideSteps.forEach((s, i) => s.classList.toggle("active", i === ii));
       screens.forEach((s, i) => s.classList.toggle("on", i === ii));
       insideDots.forEach((d, i) => d.classList.toggle("on", i === ii));
-      card.classList.add("swap");
-      setTimeout(() => { card.textContent = insideSteps[ii].dataset.card; card.classList.remove("swap"); }, 220);
+      inside.dataset.tone = insideSteps[ii].dataset.tone;
     }
   };
 
@@ -183,7 +205,7 @@
 
   /* ---------- One scroll loop ---------- */
   let ticking = false;
-  const update = () => { ticking = false; onTop(); onNoMore(); onGrow(); onSteps(); onFill(); };
+  const update = () => { ticking = false; onTop(); onSky(); onNoMore(); onGrow(); onSteps(); onFill(); };
   const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener("scroll", request, { passive: true });
   addEventListener("resize", request);

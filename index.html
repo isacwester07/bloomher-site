@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-sky="2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BloomHer: Break free from lust, one day at a time</title>
-<meta name="description" content="A private plan for Christian women who want freedom from lust: porn, explicit stories, fantasy. A panic button, a content blocker, daily verses and prayer, and a cherry tree that grows with every free day.">
+<meta name="description" content="A private plan for Christian women who want freedom from lust: porn, explicit stories, fantasy. Help for the hard moment, prayers to pray out loud, a content blocker, and a cherry tree that grows with every free day.">
 <meta name="apple-itunes-app" content="app-id=6823122923">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#4F63C4">
 <meta property="og:title" content="BloomHer: Break free, one day at a time">
 <meta property="og:description" content="A private plan for women who want freedom from lust. Grace, not guilt.">
 <meta property="og:image" content="https://bloomher.site/img/og.jpg">
@@ -15,9 +15,14 @@
 <link rel="icon" href="/img/icon.png">
 <link rel="apple-touch-icon" href="/img/icon.png">
 <link rel="preload" href="/fonts/GochiHand-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<script>
+/* The hero's sky follows her clock, like Today in the app: sunrise, day, sunset, night. ?sky=0|2|3|5 tries another. */
+(function(){var h=new Date().getHours(),q=/[?&]sky=([0235])/.exec(location.search);
+document.documentElement.dataset.sky=q?q[1]:h>=5&&h<8?0:h>=8&&h<17?2:h>=17&&h<20?3:5;})();
+</script>
+<link rel="stylesheet" href="/style.css?v=7">
 </head>
-<body>
+<body class="home">
 
 <header class="top" id="top">
   <a class="mark" href="/" aria-label="BloomHer home">Bloom<span>Her</span></a>
@@ -32,30 +37,32 @@
 
 <main>
 
-<!-- HERO -->
+<!-- HERO: the app's own landscape, in the light of her hour -->
 <section class="hero">
+  <div class="sky" data-parallax aria-hidden="true"></div>
   <canvas class="petals" aria-hidden="true"></canvas>
-  <div class="hero-copy">
-    <p class="chip reveal"><span class="dot-blossom">🌸</span> Made for women, with faith or without</p>
-    <h1 class="hand reveal">Break free,<br><span>one day at a time</span></h1>
-    <p class="lead reveal">A private plan for women who want freedom from lust: porn, explicit stories, fantasy. A panic button for the hard moments, a blocker for the weak ones, and a tree that grows with every free day.</p>
-    <div class="cta-row reveal">
-      <a class="store" href="https://apps.apple.com/app/id6823122923">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="glass chip reveal"><img class="bl" src="/img/blossom.png" alt="" width="28" height="28"> Made for women</p>
+      <h1 class="hand reveal">Break free,<br>one day at a time</h1>
+      <p class="lead reveal">Private help for women who want freedom from lust: porn, explicit stories, fantasy. Help for the hard moment, and a tree that grows with every free day.</p>
+      <div class="cta-row reveal">
+        <a class="store" href="https://apps.apple.com/app/id6823122923">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
         <span><small>Download on the</small>App Store</span>
       </a>
-      <p class="trial"><i></i>7 days free. Cancel anytime.</p>
+        <p class="glass trial"><i></i>7 days free. Cancel anytime.</p>
+      </div>
     </div>
-  </div>
-  <div class="hero-visual reveal">
-    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="phone tilt"><img src="/img/app/today.jpg" alt="BloomHer's Today screen: 42 days free, a blossoming tree and the Panic Button"></div>
-    <div class="float f1"><b>42 days</b><span>free</span></div>
-    <div class="float f2"><span class="ico">🌸</span><span><b>Day done</b><br><small>Promise, step, check-in</small></span></div>
-    <div class="float f4"><small>FULL BLOOM BY</small><b>6 February</b></div>
+    <div class="hero-visual reveal">
+      <div class="phone tilt"><img data-today src="/img/app/today-2.jpg" width="640" height="1385" alt="BloomHer's Today screen: her blossoming tree on the hills, 73 days free and the Panic Button"></div>
+      <div class="glass float f1"><img src="/img/clay/wave.jpg" alt=""><span><b>Ride a wave</b><small>When the pull is strong</small></span></div>
+      <div class="glass float f2"><img src="/img/clay/candles.jpg" alt=""><span><b>Pray it out loud</b><small>You get the first words</small></span></div>
+    </div>
   </div>
 </section>
 
+<div class="sheet">
 <!-- MARQUEE -->
 <section class="marquee" aria-label="Moments BloomHer is made for">
   <div class="row"><div class="track">
@@ -81,17 +88,17 @@
       <li>Promising "never again" every morning</li>
       <li>Feeling far from God afterwards</li>
       <li>Carrying it all alone</li>
-      <li class="done">Not anymore. 🌸</li>
+      <li class="done">Not anymore. <img class="bl" src="/img/blossom.png" alt="" width="28" height="28"></li>
     </ul>
   </div>
 </section>
 
 <!-- GROW: the tree grows as you scroll -->
-<section class="grow" id="grow">
+<section class="grow" id="grow" data-step="0">
+  <div class="grow-in">
   <div class="grow-stage">
     <div class="grow-visual">
-      <div class="rings soft" aria-hidden="true"><i></i><i></i><i></i></div>
-      <canvas class="tree-canvas" width="800" height="800" aria-label="Your tree growing from a seed to full bloom" role="img"></canvas>
+            <canvas class="tree-canvas" width="800" height="800" aria-label="Your tree growing from a seed to full bloom" role="img"></canvas>
       <div class="day-chip"><small>DAY</small><b data-day>0</b><span data-stage>Seed</span></div>
       <div class="bubble" data-bubble>You planted it. It's yours.</div>
       <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -113,8 +120,8 @@
     <article class="step" data-step="2">
       <p class="tag">Grace, not guilt <span>03 / 04</span></p>
       <h2 class="hand">A slip <span>never kills it</span></h2>
-      <p>If you fall, your tree wilts a little. It never dies. Three free days and you water it back to life, and your longest run stays yours.</p>
-      <ul class="checks"><li>No shame, no lectures</li><li>A gentle restart that asks what happened</li><li>A comeback challenge you can win</li></ul>
+      <p>If you fall, your tree wilts a little. It never dies. Three drops of water bring it back, in about a day, and your longest run stays yours.</p>
+      <ul class="checks"><li>No shame, no lectures</li><li>One simple question, then you begin again</li><li>A slip never takes more than a week from your tree</li></ul>
     </article>
     <article class="step" data-step="3">
       <p class="tag">Your plan <span>04 / 04</span></p>
@@ -123,62 +130,80 @@
       <ul class="checks"><li>A full-bloom date you can look forward to</li><li>A slip never takes it all away</li><li>Pick your blossom: Sakura, Peach, Plum, Lilac or Snow</li></ul>
     </article>
   </div>
+</div>
 </section>
 
-<!-- INSIDE THE APP: sticky phone -->
-<section class="inside" id="inside">
+<!-- INSIDE THE APP: sticky phone, and the page takes the color of the screen -->
+<section class="inside" id="inside" data-tone="wave">
+  <div class="inside-in">
   <div class="inside-stage">
     <div class="inside-visual">
-      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="phone">
-        <img class="screen on" src="/img/app/panic.jpg" alt="The Panic Button: a private mirror and your run">
-        <img class="screen" src="/img/app/blocker.jpg" alt="The Content Blocker" loading="lazy">
-        <img class="screen" src="/img/app/pray.jpg" alt="Prayer time: how is your heart right now?" loading="lazy">
-        <img class="screen" src="/img/app/checkin.jpg" alt="The daily check-in" loading="lazy">
-        <img class="screen" src="/img/app/analytics.jpg" alt="Analytics: days free and your week" loading="lazy">
-        <img class="screen" src="/img/app/library.jpg" alt="The Library: breathe, pray, sounds and more" loading="lazy">
+        <img class="screen on" src="/img/app/wave.jpg" width="640" height="1385" alt="The Panic Button: a monkey surfing a wave while you breathe in" loading="lazy">
+        <img class="screen" src="/img/app/candles.jpg" width="640" height="1385" alt="Pray it out loud: four candles, two of them lit" loading="lazy">
+        <img class="screen" src="/img/app/pray.jpg" width="640" height="1385" alt="Prayer time: Anna, what do you need today?" loading="lazy">
+        <img class="screen" src="/img/app/grow.jpg" width="640" height="1385" alt="Grow: a garden path with a stone for every day" loading="lazy">
+        <img class="screen" src="/img/app/blocker.jpg" width="640" height="1385" alt="The Content Blocker, locked" loading="lazy">
+        <img class="screen" src="/img/app/stats.jpg" width="640" height="1385" alt="Stats: six flowers in a bed, one for each area" loading="lazy">
+        <img class="screen" src="/img/app/journal.jpg" width="640" height="1385" alt="The Journal: a pink spiral notebook" loading="lazy">
       </div>
-      <div class="side-card" data-card>Only you can see this. Nothing is recorded.</div>
-      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
   <div class="inside-steps">
-    <article class="step" data-card="Only you can see this. Nothing is recorded.">
-      <p class="tag">Panic button <span>01 / 06</span></p>
+    <article class="step" data-tone="wave">
+      <p class="tag">Panic button <span>01 / 07</span></p>
       <h2 class="hand">When the pull <span>is strong</span></h2>
-      <p>One tap. Look yourself in the eyes in a private mirror, read your own reasons, pray, and give it ten minutes. The wave passes.</p>
-      <ul class="checks"><li>A live mirror that never records</li><li>Your reasons, your letter, your plan</li><li>A short prayer to start, if you want one</li></ul>
+      <p>Say how strong the wave is, then ride it out with one calm breath at a time. BloomHer stays with you, one short exercise after another, until it has passed.</p>
+      <ul class="checks"><li>Seventeen ways through, never the same twice in a row</li><li>It remembers what helps you</li><li>A private mirror that never records</li></ul>
     </article>
-    <article class="step" data-card="BloomHer never sees which apps or sites you block.">
-      <p class="tag">Content blocker <span>02 / 06</span></p>
-      <h2 class="hand">Stop it <span>before it starts</span></h2>
-      <p>Turn on Apple's own adult-website filter and pause the apps where it usually starts. A pause, not a wall, and you're always in control.</p>
-      <ul class="checks"><li>Apple's filter in Safari and in-app browsers</li><li>Pause the apps you choose</li><li>Built on Screen Time, private to your phone</li></ul>
+    <article class="step" data-tone="candles">
+      <p class="tag">Pray out loud <span>02 / 07</span></p>
+      <h2 class="hand">Pray <span>through it</span></h2>
+      <p>Every candle lights as you pray. You get the first words, so you never have to know where to begin. Whisper if you like, or pray silently.</p>
+      <ul class="checks"><li>Tell God how you feel, and ask Him for help</li><li>Five thank-yous, a stained glass window, a dove</li><li>It only hears that you're speaking. Nothing is recorded</li></ul>
     </article>
-    <article class="step" data-card="Tell God how you feel. He'll meet you there.">
-      <p class="tag">Faith <span>03 / 06</span></p>
+    <article class="step" data-tone="pray">
+      <p class="tag">Prayer time <span>03 / 07</span></p>
       <h2 class="hand">Closer to God <span>every day</span></h2>
-      <p>A verse for what you're facing and a prayer each day, honest about the struggle and full of grace. Guided prayer time when your heart is heavy.</p>
-      <ul class="checks"><li>Daily verse and prayer, from the World English Bible</li><li>A 30-day devotional</li><li>Only on the faith path, never forced</li></ul>
+      <p>A verse and a prayer for exactly where you are: when the pull is strong, when you fell again, when you feel alone, before you sleep.</p>
+      <ul class="checks"><li>Honest about the sin, full of grace</li><li>Scripture from the World English Bible</li><li>Only on the faith path, never forced</li></ul>
     </article>
-    <article class="step" data-card="30 seconds: how was today?">
-      <p class="tag">Check-in <span>04 / 06</span></p>
-      <h2 class="hand">A minute <span>with yourself</span></h2>
-      <p>How you feel, how strong you are, what might be hard today. Your answers shape what BloomHer shows you next, and your own if-then plan comes back when you need it.</p>
-      <ul class="checks"><li>Five short taps, a new question every day</li><li>A private journal with a prompt picked for you</li><li>A reminder at the time you choose</li></ul>
+    <article class="step" data-tone="grow">
+      <p class="tag">Grow <span>04 / 07</span></p>
+      <h2 class="hand">Learn to <span>live free</span></h2>
+      <p>A garden path of thirty days. One short lesson a day that you do with your hands, then a talk about it: with God, or with yourself.</p>
+      <ul class="checks"><li>No pages of text</li><li>The garden blooms behind you</li><li>One stone a day, at your own pace</li></ul>
     </article>
-    <article class="step" data-card="Waves ridden, never a relapse count.">
-      <p class="tag">Progress <span>05 / 06</span></p>
-      <h2 class="hand">See how far <span>you've come</span></h2>
-      <p>Your week in blossoms, your runs, when urges come and what helped. Your patterns get clearer, so you can plan for them.</p>
-      <ul class="checks"><li>Your week, your runs, your best run</li><li>When urges come, and what helped</li><li>Never compared to anyone else</li></ul>
+    <article class="step" data-tone="blocker">
+      <p class="tag">Content Blocker <span>05 / 07</span></p>
+      <h2 class="hand">Block it <span>before it starts</span></h2>
+      <p>One big lock. It turns on Apple's own filter for adult websites and pauses the apps you choose. A pause, not a wall, and you're always in control.</p>
+      <ul class="checks"><li>Adult websites are automatic</li><li>You pick the apps</li><li>BloomHer never sees what you block</li></ul>
     </article>
-    <article class="step" data-card="Something for every hard moment.">
-      <p class="tag">Library <span>06 / 06</span></p>
-      <h2 class="hand">Never <span>empty-handed</span></h2>
-      <p>Breathing, calm sounds, gentle games, short lessons and quick ways to move your body. When you need a distraction, it's one tap away.</p>
-      <ul class="checks"><li>Rain, ocean, fire and wind, made for calm</li><li>Four calm games, no timers, no losing</li><li>Lessons and a devotional, a step a day</li></ul>
+    <article class="step" data-tone="stats">
+      <p class="tag">Analytics <span>06 / 07</span></p>
+      <h2 class="hand">Watch yourself <span>bloom</span></h2>
+      <p>Six flowers, one for each part of you that's growing. See when urges come, what helps, and how far you've come.</p>
+      <ul class="checks"><li>Your days free and your week</li><li>What works for you, from your own numbers</li><li>Never compared to anyone else</li></ul>
     </article>
+    <article class="step" data-tone="journal">
+      <p class="tag">Journal <span>07 / 07</span></p>
+      <h2 class="hand">Write it down, <span>only for you</span></h2>
+      <p>A real notebook with one question a day. Write a line or a page. It never leaves your phone.</p>
+      <ul class="checks"><li>A question picked for you</li><li>Every page is kept</li><li>Locked with Face ID if you like</li></ul>
+    </article>
+  </div>
+  </div>
+</section>
+
+<!-- LIBRARY: the real cards -->
+<section class="library">
+  <h2 class="hand reveal">Never <span>empty-handed</span></h2>
+  <p class="sub reveal">Calm sounds, small games, prayers and practices. Something for every hard moment.</p>
+  <div class="cards" aria-label="Some of what's in the Library">
+    <div class="track"><figure><img src="/img/clay/candles.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Pray it out loud</figcaption></figure><figure><img src="/img/clay/fire.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Fireplace</figcaption></figure><figure><img src="/img/clay/petals.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Petal sort</figcaption></figure><figure><img src="/img/clay/thanks.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Five thank-yous</figcaption></figure><figure><img src="/img/clay/ocean.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Ocean</figcaption></figure><figure><img src="/img/clay/breathe.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Breathe</figcaption></figure><figure><img src="/img/clay/glass.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Stained glass</figcaption></figure><figure><img src="/img/clay/pairs.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Blossom pairs</figcaption></figure><figure><img src="/img/clay/garden.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Plant five things</figcaption></figure><figure><img src="/img/clay/sunrise.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Raise the morning</figcaption></figure><figure><img src="/img/clay/dove.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>The dove</figcaption></figure><figure><img src="/img/clay/candles.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Pray it out loud</figcaption></figure><figure><img src="/img/clay/fire.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Fireplace</figcaption></figure><figure><img src="/img/clay/petals.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Petal sort</figcaption></figure><figure><img src="/img/clay/thanks.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Five thank-yous</figcaption></figure><figure><img src="/img/clay/ocean.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Ocean</figcaption></figure><figure><img src="/img/clay/breathe.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Breathe</figcaption></figure><figure><img src="/img/clay/glass.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Stained glass</figcaption></figure><figure><img src="/img/clay/pairs.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Blossom pairs</figcaption></figure><figure><img src="/img/clay/garden.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Plant five things</figcaption></figure><figure><img src="/img/clay/sunrise.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Raise the morning</figcaption></figure><figure><img src="/img/clay/dove.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>The dove</figcaption></figure></div>
+    <div class="track back"><figure><img src="/img/clay/rain.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Rain</figcaption></figure><figure><img src="/img/clay/words.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Calm words</figcaption></figure><figure><img src="/img/clay/wave.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Ride a wave</figcaption></figure><figure><img src="/img/clay/clouds.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Let it float by</figcaption></figure><figure><img src="/img/clay/spot.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Spot the blossom</figcaption></figure><figure><img src="/img/clay/phone.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Phone to bed</figcaption></figure><figure><img src="/img/clay/reasons.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>My reasons</figcaption></figure><figure><img src="/img/clay/wind.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Wind</figcaption></figure><figure><img src="/img/clay/move.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Move</figcaption></figure><figure><img src="/img/clay/forward.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Play it forward</figcaption></figure><figure><img src="/img/clay/changeRoom.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Change the room</figcaption></figure><figure><img src="/img/clay/rain.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Rain</figcaption></figure><figure><img src="/img/clay/words.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Calm words</figcaption></figure><figure><img src="/img/clay/wave.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Ride a wave</figcaption></figure><figure><img src="/img/clay/clouds.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Let it float by</figcaption></figure><figure><img src="/img/clay/spot.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Spot the blossom</figcaption></figure><figure><img src="/img/clay/phone.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Phone to bed</figcaption></figure><figure><img src="/img/clay/reasons.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>My reasons</figcaption></figure><figure><img src="/img/clay/wind.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Wind</figcaption></figure><figure><img src="/img/clay/move.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Move</figcaption></figure><figure><img src="/img/clay/forward.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Play it forward</figcaption></figure><figure><img src="/img/clay/changeRoom.jpg" alt="" width="420" height="624" decoding="async" fetchpriority="low"><figcaption>Change the room</figcaption></figure></div>
   </div>
 </section>
 
@@ -187,14 +212,21 @@
   <p class="fill" data-fill>We built BloomHer for the woman who loves God, hates what this is doing to her, and is tired of carrying it alone. No shame. No lectures. Just a plan, a little grace every day, and a tree that shows her how far she's come.</p>
 </section>
 
+<!-- LEVELS -->
+<section class="levels">
+  <h2 class="hand reveal">Twelve blossoms <span>to grow into</span></h2>
+  <p class="sub reveal">Every prayer, lesson and wave you ride out brings the next one closer. A slip never takes one away.</p>
+  <ul class="reveal"><li style="--i:0"><img src="/img/level/1.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Blush</b></li><li style="--i:1"><img src="/img/level/2.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Coral</b></li><li style="--i:2"><img src="/img/level/3.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Sunlight</b></li><li style="--i:3"><img src="/img/level/4.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Meadow</b></li><li style="--i:4"><img src="/img/level/5.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Sky</b></li><li style="--i:5"><img src="/img/level/6.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Lavender</b></li><li style="--i:6"><img src="/img/level/7.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Sunset</b></li><li style="--i:7"><img src="/img/level/8.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Pearl</b></li><li style="--i:8"><img src="/img/level/9.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Rose gold</b></li><li style="--i:9"><img src="/img/level/10.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Aurora</b></li><li style="--i:10"><img src="/img/level/11.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Golden</b></li><li style="--i:11"><img src="/img/level/12.png" alt="" width="240" height="240" decoding="async" fetchpriority="low"><b>Starlight</b></li></ul>
+</section>
+
 <!-- HOW IT WORKS -->
 <section class="how">
   <h2 class="hand reveal">How it <span>works</span></h2>
   <p class="sub reveal">Willpower alone runs out. A plan, a tool for the moment and a reason to keep going don't.</p>
   <div class="how-grid">
-    <article class="reveal"><b class="num">1</b><h3>Take the quiz</h3><p>A few honest questions about your pattern, your triggers and what you want back. Skip any you'd rather not answer.</p><small>A few minutes</small></article>
-    <article class="reveal"><b class="num">2</b><h3>Get your plan</h3><p>Your full-bloom date, your if-then plan for the hard moments, and your reasons, all in your own words.</p><small>Right away</small></article>
-    <article class="reveal"><b class="num">3</b><h3>Grow every day</h3><p>A morning promise, today's step and an evening check-in. The Panic Button is there for everything in between.</p><small>A few minutes a day</small></article>
+    <article class="reveal"><img src="/img/scene/mirror.jpg" alt="" width="640" height="951" loading="lazy"><h3>Take the quiz</h3><p>A few honest questions about your pattern, your triggers and what you want back. Skip any you'd rather not answer.</p><small>A few minutes</small></article>
+    <article class="reveal"><img src="/img/scene/pots.jpg" alt="" width="640" height="951" loading="lazy"><h3>Get your plan</h3><p>Your full-bloom date, your if-then plan for the hard moments, and your reasons, all in your own words.</p><small>Right away</small></article>
+    <article class="reveal"><img src="/img/scene/gate.jpg" alt="" width="640" height="951" loading="lazy"><h3>Grow every day</h3><p>A morning promise, one lesson and an evening check-in. The Panic Button is there for everything in between.</p><small>A few minutes a day</small></article>
   </div>
 </section>
 
@@ -202,15 +234,15 @@
 <section class="paths">
   <h2 class="hand reveal">Your journey, <span>your way</span></h2>
   <div class="paths-grid">
-    <article class="reveal faith">
+    <article class="reveal faith"><img src="/img/clay/pray.jpg" alt="" loading="lazy"><div>
       <p class="tag">The faith path</p>
       <h3>Freedom, with God</h3>
-      <p>We call it sin, always with grace: confessed, forgiven, no condemnation, begin again. Daily scripture, prayer in the hard moments and a 30-day devotional.</p>
+      <p>We call it sin, always with grace: confessed, forgiven, no condemnation, begin again. A verse every day, prayers for the hard moments, and a talk with God after each lesson.</p></div>
     </article>
-    <article class="reveal">
+    <article class="reveal"><img src="/img/scene/boat.jpg" alt="" loading="lazy"><div>
       <p class="tag">Without faith</p>
       <h3>Freedom, your way</h3>
-      <p>The same plan, tools and tree, in plain words. No verses, no prayer, no religious language anywhere. You choose at the start.</p>
+      <p>The same plan, tools and tree, in plain words. No verses, no prayer, no religious language anywhere. You choose at the start.</p></div>
     </article>
   </div>
 </section>
@@ -220,10 +252,10 @@
   <h2 class="hand reveal">Your secret <span>stays yours</span></h2>
   <p class="sub reveal">Something this personal should feel safe. Here's exactly what happens.</p>
   <div class="priv-grid">
-    <article class="reveal"><span class="ico">📱</span><h3>On your phone</h3><p>Your answers, journal, check-ins and everything you write stay on your device. We never see them.</p></article>
-    <article class="reveal"><span class="ico">👤</span><h3>No account</h3><p>No sign-up, no email, no profile. Nobody can look you up.</p></article>
-    <article class="reveal"><span class="ico">🔔</span><h3>Discreet</h3><p>Reminders, widgets and the app icon never say what BloomHer is about.</p></article>
-    <article class="reveal"><span class="ico">🔒</span><h3>Face ID lock</h3><p>Lock the app if you share your phone. Turn it on in Settings.</p></article>
+    <article class="reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8h10a2 2 0 0 1 2 2v14.4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4.8a2 2 0 0 1 2-2zM10.5 18.2h3"/></svg><h3>On your phone</h3><p>Your answers, journal, check-ins and everything you write stay on your device. We never see them.</p></article>
+    <article class="reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.500-6s6.700 2 7.500 6M4 4l16 16"/></svg><h3>No account</h3><p>No sign-up, no email, no profile. Nobody can look you up.</p></article>
+    <article class="reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.800h4"/></svg><h3>Discreet</h3><p>Reminders, widgets and the app icon never say what BloomHer is about.</p></article>
+    <article class="reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.800a4 4 0 0 1 8 0v2.700"/></svg><h3>Face ID lock</h3><p>Lock the app if you share your phone. Turn it on in Settings.</p></article>
   </div>
   <p class="small-link reveal">The full details are in our <a href="/privacy">privacy policy</a>.</p>
 </section>
@@ -238,9 +270,9 @@
     <ul class="checks">
       <li>Your tree, your plan and your full-bloom date</li>
       <li>The Panic Button, the mirror and the Content Blocker</li>
-      <li>Daily check-ins, journal and progress</li>
-      <li>Daily verse, prayer and devotional on the faith path</li>
-      <li>Calm sounds, games, lessons and widgets</li>
+      <li>Thirty lessons, the Library and your journal</li>
+      <li>Verses, prayers and talks with God on the faith path</li>
+      <li>Calm sounds, games, check-ins and widgets</li>
     </ul>
     <a class="btn" href="https://apps.apple.com/app/id6823122923">Start free on the App Store</a>
     <p class="fine">Prices are shown in the app in your currency before you start. Cancel anytime in your iPhone settings, at least 24 hours before the trial ends, and you won't be charged.</p>
@@ -252,17 +284,20 @@
   <h2 class="hand reveal">Questions</h2>
   <details class="reveal"><summary>What is BloomHer?</summary><p>An iPhone app for women who want freedom from lust. You get a plan built from your own answers, a Panic Button for the hard moments, a Content Blocker, daily check-ins and a cherry tree that grows with every free day.</p></details>
   <details class="reveal"><summary>Who is it for?</summary><p>Women 18 and older who want to stop porn, explicit books or fanfic, fantasy, sexting or compulsive masturbation, and want a kind, private companion while they do.</p></details>
-  <details class="reveal"><summary>Is it a Christian app?</summary><p>It's made with Christian women in mind: on the faith path you get a daily verse, prayer, a 30-day devotional and a prayer in the Panic Button. If faith isn't part of your journey, choose the other path and you'll never see it.</p></details>
+  <details class="reveal"><summary>Is it a Christian app?</summary><p>It's made with Christian women in mind: on the faith path you get a daily verse, prayers for what you're facing, exercises where you pray out loud, and a talk with God after each lesson. If faith isn't part of your journey, choose the other path and you'll never see it.</p></details>
   <details class="reveal"><summary>Can anyone see what I write?</summary><p>No. There's no account and nothing you write leaves your phone. Notifications, widgets and the app icon never say what BloomHer is about, and you can lock the app with Face ID.</p></details>
+  <details class="reveal"><summary>Does it listen when I pray out loud?</summary><p>Only if you choose to, and only to how loud it is, so a candle can light while you speak. Nothing is recorded, saved or sent, and your words are never recognized. You can always pray silently instead.</p></details>
   <details class="reveal"><summary>How much does it cost, and how do I cancel?</summary><p>The yearly plan starts with 7 days free, and a weekly plan is there too. You see the exact price in your currency before you start. Cancel anytime in your iPhone's Settings › your name › Subscriptions, at least 24 hours before the trial ends, and you won't be charged.</p></details>
   <details class="reveal"><summary>Is it therapy?</summary><p>No. BloomHer is a self-help companion, not therapy or medical care. If you're struggling a lot, please also talk to someone you trust or a professional. In a crisis, call or text 988 (US) or your local emergency number.</p></details>
   <details class="reveal"><summary>Something isn't working. Who do I talk to?</summary><p>Write to <a href="mailto:support@bloomher.site">support@bloomher.site</a>. A real person reads every message.</p></details>
 </section>
 
-<!-- CLOSING -->
+</div>
+
+<!-- CLOSING: night over the same hills -->
 <section class="closing">
+  <div class="sky" aria-hidden="true"></div>
   <canvas class="petals" aria-hidden="true"></canvas>
-  <img src="/img/tree.png" alt="" class="closing-tree reveal">
   <h2 class="hand reveal">Plant your seed <span>today</span></h2>
   <p class="reveal">The woman you want to be is a few weeks of small steps away.</p>
   <div class="reveal">
@@ -272,6 +307,7 @@
     </a>
     <p class="trial"><i></i>7 days free. Cancel anytime.</p>
   </div>
+  <img src="/img/tree.png" alt="" class="closing-tree reveal">
 </section>
 
 </main>
@@ -283,6 +319,6 @@
   <p class="small">© 2026 Isac Wester</p>
 </footer>
 
-<script src="/main.js" defer></script>
+<script src="/main.js?v=7" defer></script>
 </body>
 </html>
